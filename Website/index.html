@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Pickup JA - Safe Rides for Jamaican Children | Triple S Innovation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #006341 0%, #ffd700 100%);
+            color: #1a1a1a;
+            padding: 60px 0;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #006341;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+            .btn:hover {
+                background: #004d30;
+            }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .feature-card {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .feature-card:hover {
+                transform: translateY(-5px);
+            }
+
+        nav {
+            background: #1a1a1a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+            nav a {
+                color: #ffd700;
+                text-decoration: none;
+                margin: 0 20px;
+                font-weight: bold;
+            }
+
+                nav a:hover {
+                    color: white;
+                }
+
+        footer {
+            background: #1a1a1a;
+            color: #ffd700;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        .price {
+            font-size: 36px;
+            color: #006341;
+            font-weight: bold;
+        }
+
+            .price small {
+                font-size: 14px;
+            }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+            display: block;
+        }
+
+        .savings {
+            background: #ffd700;
+            color: #1a1a1a;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .contact-info {
+            background: #e8f4f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #006341;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            nav a {
+                margin: 0 10px;
+                font-size: 12px;
+            }
+        }
+
+        .badge {
+            background: #ffd700;
+            color: #1a1a1a;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, #006341 0%, #00804d 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+            .team-card h3 {
+                font-size: 32px;
+                margin-bottom: 10px;
+                color: #ffd700;
+            }
+
+            .team-card p {
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+
+        .best-value {
+            border: 3px solid #ffd700;
+            position: relative;
+        }
+
+            .best-value::before {
+                content: "⭐ BEST VALUE ⭐";
+                position: absolute;
+                top: -12px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #ffd700;
+                color: #006341;
+                padding: 3px 15px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: bold;
+                white-space: nowrap;
+            }
+
+        .screenshot-placeholder {
+            background: #e0e0e0;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#home">🇯🇲 Home</a>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing (JMD)</a>
+            <a href="#team">Team</a>
+            <a href="#manual">User Manual</a>
+            <a href="#download">Download</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="container" style="text-align: center;">
+            <span class="badge">🇯🇲 Made in Jamaica</span>
+            <h1>School Pickup JA</h1>
+            <p style="font-size: 20px; margin-bottom: 20px;">Safe, reliable rides for your children to and from school across Jamaica</p>
+            <p style="margin-bottom: 10px;"><strong>Serving: Kingston, Montego Bay, Spanish Town, Portmore, Ocho Rios, Negril</strong></p>
+            <a href="#download" class="btn">📲 Download on Google Play</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="features" style="padding: 60px 0;">
+            <h2 style="text-align: center; margin-bottom: 40px;">Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">📱 <h3>Easy Booking</h3><p>Book rides for your children in seconds - anywhere in Jamaica</p></div>
+                <div class="feature-card">📍 <h3>Live Tracking</h3><p>Track your child's ride in real-time with GPS</p></div>
+                <div class="feature-card">👶 <h3>Multiple Children</h3><p>Manage rides for all your children from one account</p></div>
+                <div class="feature-card">🔔 <h3>Push Notifications</h3><p>Get alerts when driver arrives or ride status changes</p></div>
+                <div class="feature-card">📸 <h3>Photo Verification</h3><p>Add photos of your children for driver verification</p></div>
+                <div class="feature-card">💳 <h3>Cash or Card</h3><p>Pay with cash upon pickup or securely via credit card</p></div>
+            </div>
+        </section>
+
+        <section id="pricing" style="background: #f7fafc; padding: 60px 0; border-radius: 20px;">
+            <h2 style="text-align: center; margin-bottom: 10px;">Pricing Plans</h2>
+            <p style="text-align: center; margin-bottom: 40px;"><strong>All prices in Jamaican Dollars (JMD)</strong></p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="price">$2,500 JMD</span>
+                    <h3>Weekly Pass</h3>
+                    <p>10 rides per week<br>Live tracking<br>Email support</p>
+                    <p style="margin-top: 15px;"><strong>≈ $16 USD</strong></p>
+                    <span class="savings">Save 28% vs pay-per-ride</span>
+                </div>
+                <div class="feature-card best-value">
+                    <span class="price">$9,500 JMD</span>
+                    <h3>Monthly Pass</h3>
+                    <p>Unlimited rides<br>Live tracking<br>Priority support<br><strong>Best for daily users</strong></p>
+                    <p style="margin-top: 15px;"><strong>≈ $61 USD</strong></p>
+                    <span class="savings">Save $8,500 vs weekly</span>
+                </div>
+                <div class="feature-card">
+                    <span class="price">$28,000 JMD</span>
+                    <h3>Per Term Pass</h3>
+                    <p>Unlimited rides for full school term (≈3 months)<br>Live tracking<br>24/7 priority support<br>Best for parents</p>
+                    <p style="margin-top: 15px;"><strong>≈ $180 USD</strong></p>
+                    <span class="savings">Save $38,000 vs monthly</span>
+                </div>
+                <div class="feature-card">
+                    <span class="price">$15,000 JMD</span>
+                    <h3>School License</h3>
+                    <p>Unlimited families per school<br>Admin dashboard<br>Bulk discounts available<br>Priority onboarding</p>
+                    <p style="margin-top: 15px;"><strong>≈ $97 USD per year</strong></p>
+                    <span class="savings">🎓 For institutions</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;"><em>💰 Pay-per-ride: $600 JMD per trip (approx $3.87 USD)</em></p>
+            <p style="text-align: center; margin-top: 10px; font-size: 14px;">🎉 <strong>Special offer:</strong> First ride free for new users!</p>
+        </section>
+
+        <section id="team" style="padding: 60px 0;">
+            <div class="team-card">
+                <h3>Triple S Innovation</h3>
+                <p>📍 Kingston, Jamaica</p>
+                <p>📧 info@triplesinnovation.com</p>
+                <p>☎️ +1 (876) 555-1234</p>
+                <p style="margin-top: 15px; font-size: 14px;">Developing innovative mobile solutions for Jamaica since 2024</p>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #666;">📸 <strong>Team photo coming soon</strong></p>
+        </section>
+
+        <section id="manual" style="padding: 60px 0; background: #f7fafc; border-radius: 20px;">
+            <h2 style="text-align: center; margin-bottom: 40px;">User Manual</h2>
+            <div class="feature-card" style="text-align: left;">
+                <h3>Getting Started</h3>
+                <ol style="margin-left: 20px; margin-bottom: 20px;">
+                    <li><strong>Create an Account</strong> - Tap "Register" and enter your details (Jamaican phone number accepted)</li>
+                    <li><strong>Add Your Children</strong> - Go to "My Children" and tap "Add Child" with school information</li>
+                    <li><strong>Purchase a Pass</strong> - Choose Weekly ($2,500), Monthly ($9,500), or Per Term ($28,000) pass</li>
+                    <li><strong>Book a Ride</strong> - Tap "Book a Ride", select child, pickup time and location (works across Jamaica)</li>
+                    <li><strong>Track Your Ride</strong> - Go to "Track Ride" to see driver location on map</li>
+                    <li><strong>View History</strong> - See all past rides in "Ride History"</li>
+                </ol>
+                <h3>Pricing Summary</h3>
+                <ul style="margin-left: 20px; margin-bottom: 20px;">
+                    <li><strong>Weekly Pass:</strong> $2,500 JMD (10 rides)</li>
+                    <li><strong>Monthly Pass:</strong> $9,500 JMD (unlimited rides)</li>
+                    <li><strong>Per Term Pass:</strong> $28,000 JMD (unlimited rides for full school term)</li>
+                    <li><strong>School License:</strong> $15,000 JMD/year (per school)</li>
+                    <li><strong>Pay-per-ride:</strong> $600 JMD per trip</li>
+                </ul>
+                <h3>Payment Options</h3>
+                <ul style="margin-left: 20px; margin-bottom: 20px;">
+                    <li><strong>Cash:</strong> Pay the driver directly upon pickup (JMD only)</li>
+                    <li><strong>Credit Card:</strong> Pay securely via Visa/Mastercard in the app</li>
+                    <li><strong>Mobile Money:</strong> Coming soon - Lynk and NCB payments</li>
+                </ul>
+                <h3>Troubleshooting</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>GPS not working?</strong> Enable location permissions in Android Settings</li>
+                    <li><strong>Can't book ride?</strong> Ensure you have added at least one child and active pass</li>
+                    <li><strong>Driver not showing?</strong> Check your internet connection (Digicel/Flow)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="download" style="padding: 60px 0; text-align: center;">
+            <h2>Download the App</h2>
+            <a href="https://play.google.com/store/apps/details?id=com.schoolpickup.app" class="btn" style="font-size: 20px; background: #006341;">📲 Get it on Google Play</a>
+            <p style="margin-top: 20px;">Version 1.0 | Requires Android 8.0 or higher | Available throughout Jamaica</p>
+            <p style="margin-top: 10px;"><strong>Support Hours:</strong> Monday-Saturday, 6am-6pm (Jamaica Time)</p>
+            <p style="margin-top: 10px;">📧 support@schoolpickupja.com | ☎️ +1 (876) 555-1234</p>
+        </section>
+
+        <section id="contact" style="padding: 60px 0;">
+            <div class="contact-info">
+                <h2 style="text-align: center; margin-bottom: 20px;">Contact Triple S Innovation</h2>
+                <div class="feature-grid" style="padding: 0;">
+                    <div style="text-align: center;">
+                        <h3>📞 Phone</h3>
+                        <p><strong>+1 (876) 555-1234</strong></p>
+                        <p>Toll-free: 1-888-SCHOOL-JA</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3>📧 Email</h3>
+                        <p><strong>support@schoolpickupja.com</strong></p>
+                        <p>sales@schoolpickupja.com</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3>📍 Office</h3>
+                        <p>48 Duke Street, Kingston</p>
+                        <p>Jamaica, W.I.</p>
+                    </div>
+                </div>
+                <div class="social-links" style="text-align: center; margin-top: 20px;">
+                    <a href="#">📘 Facebook</a> | <a href="#">📸 Instagram</a> | <a href="#">🐦 Twitter</a> | <a href="#">💼 LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>🇯🇲 &copy; 2026 School Pickup JA | Triple S Innovation. All rights reserved. 🇯🇲</p>
+            <p>Making school commutes safer for Jamaican children</p>
+            <p style="margin-top: 10px; font-size: 12px;">Licensed and insured. All drivers background-checked.</p>
+        </div>
+    </footer>
+</body>
+</html>

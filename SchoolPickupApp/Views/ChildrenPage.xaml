@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.ChildrenPage"
+             Title="My Children"
+             BackgroundColor="#F2F2F2">
+    
+    <Grid RowDefinitions="Auto,*">
+        
+        <Grid Padding="15" BackgroundColor="White">
+            <Label Text="My Children" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" TextColor="#006341"/>
+            <Button x:Name="AddChildButton" Text="Add Child" HorizontalOptions="End" BackgroundColor="#006341" 
+                    TextColor="White" CornerRadius="10"/>
+        </Grid>
+        
+        <CollectionView x:Name="ChildrenView" Grid.Row="1" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="10" BackgroundColor="White" Padding="15" Margin="0,8" HasShadow="True">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Frame HeightRequest="50" WidthRequest="50" BackgroundColor="#006341" 
+                                   CornerRadius="25" Padding="0">
+                                <Label Text="{Binding Name[0]}" FontSize="22" FontAttributes="Bold" 
+                                       TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding Grade} - Age {Binding Age}" FontSize="12" TextColor="Gray"/>
+                                <Label Text="{Binding SchoolName}" FontSize="12" TextColor="Gray" MaxLines="1"/>
+                            </VerticalStackLayout>
+                            <HorizontalStackLayout Grid.Column="2" Spacing="15" VerticalOptions="Center">
+                                <Button Text="Edit" BackgroundColor="Transparent" TextColor="#006341" 
+                                        FontAttributes="Bold" Clicked="OnEditClicked" CommandParameter="{Binding .}"/>
+                                <Button Text="Delete" BackgroundColor="Transparent" TextColor="Red" 
+                                        FontAttributes="Bold" Clicked="OnDeleteClicked" CommandParameter="{Binding .}"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="50">
+                    <Label Text="No children added yet" FontSize="14" TextColor="Gray" HorizontalOptions="Center"/>
+                    <Button x:Name="EmptyAddButton" Text="Add Your First Child" BackgroundColor="#006341" TextColor="White" Margin="0,20"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

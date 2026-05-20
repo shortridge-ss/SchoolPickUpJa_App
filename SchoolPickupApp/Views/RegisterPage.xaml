@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.RegisterPage"
+             Title="Create Account"
+             BackgroundColor="White">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            
+            <Label Text="Create Account" FontSize="28" FontAttributes="Bold" TextColor="#006341" HorizontalOptions="Center"/>
+            
+            <Entry x:Name="FullNameEntry" Placeholder="Full Name" FontSize="16" BackgroundColor="#F0F0F0" HeightRequest="50"/>
+            <Entry x:Name="EmailEntry" Placeholder="Email Address" Keyboard="Email" FontSize="16" BackgroundColor="#F0F0F0" HeightRequest="50"/>
+            <Entry x:Name="PhoneEntry" Placeholder="Phone Number" Keyboard="Telephone" FontSize="16" BackgroundColor="#F0F0F0" HeightRequest="50"/>
+            <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" FontSize="16" BackgroundColor="#F0F0F0" HeightRequest="50"/>
+            <Entry x:Name="ConfirmPasswordEntry" Placeholder="Confirm Password" IsPassword="True" FontSize="16" BackgroundColor="#F0F0F0" HeightRequest="50"/>
+            
+            <Button x:Name="RegisterButton" Text="Register" BackgroundColor="#006341" TextColor="White" FontSize="16" HeightRequest="50"/>
+            
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="Already have an account?" TextColor="Gray"/>
+                <Label x:Name="LoginLink" Text="Login" TextColor="#006341"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

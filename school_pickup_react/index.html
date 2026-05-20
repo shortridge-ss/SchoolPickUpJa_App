@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Pickup App - React Mini App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #F2F2F2; }
+        .header { background: #006341; color: white; padding: 20px; text-align: center; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { background: #006341; color: white; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; width: 100%; font-size: 16px; }
+        .btn-danger { background: #dc3545; }
+        .btn-secondary { background: #6c757d; }
+        input, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; }
+        .child-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; }
+        .trip-item { padding: 10px; border-bottom: 1px solid #eee; }
+        .status-pending { color: #FF6B35; font-weight: bold; }
+        .status-completed { color: #006341; }
+        .nav { display: flex; gap: 10px; margin-bottom: 20px; }
+        .nav button { flex: 1; background: #006341; color: white; padding: 12px; border: none; border-radius: 10px; cursor: pointer; }
+        .hidden { display: none; }
+        .stats { display: flex; gap: 10px; margin-bottom: 20px; }
+        .stat-card { flex: 1; background: white; padding: 15px; border-radius: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏫 School Pickup</h1>
+        <p>Safe rides for your children</p>
+    </div>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen">
+            <div class="card">
+                <h2>Login</h2>
+                <input type="email" id="loginEmail" placeholder="Email" value="demo@example.com">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button class="btn" onclick="login()">Login</button>
+                <p style="text-align:center; margin-top:15px;">Demo: demo@example.com / any password</p>
+                <button class="btn btn-secondary" onclick="showRegister()">Create Account</button>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div id="registerScreen" class="hidden">
+            <div class="card">
+                <h2>Register</h2>
+                <input type="text" id="regName" placeholder="Full Name">
+                <input type="email" id="regEmail" placeholder="Email">
+                <input type="tel" id="regPhone" placeholder="Phone">
+                <input type="password" id="regPassword" placeholder="Password">
+                <button class="btn" onclick="register()">Register</button>
+                <button class="btn btn-secondary" onclick="showLogin()">Back to Login</button>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboardScreen" class="hidden">
+            <div class="stats">
+                <div class="stat-card"><h3 id="totalRides">0</h3><p>Total Rides</p></div>
+                <div class="stat-card"><h3 id="totalChildren">0</h3><p>Children</p></div>
+                <div class="stat-card"><h3 id="pendingRides">0</h3><p>Pending</p></div>
+            </div>
+            <div class="nav">
+                <button onclick="showChildren()">👶 Children</button>
+                <button onclick="showBookRide()">🚗 Book Ride</button>
+                <button onclick="showRides()">📋 My Rides</button>
+                <button onclick="logout()">🚪 Logout</button>
+            </div>
+            <div id="childrenView">
+                <div class="card">
+                    <h3>My Children</h3>
+                    <div id="childrenList"></div>
+                    <button class="btn" onclick="showAddChild()">+ Add Child</button>
+                </div>
+            </div>
+            <div id="bookRideView" class="hidden">
+                <div class="card">
+                    <h3>Book a Ride</h3>
+                    <select id="bookChild"></select>
+                    <input type="text" id="pickupLocation" placeholder="Pickup Location">
+                    <input type="text" id="dropoffLocation" placeholder="Dropoff Location">
+                    <input type="date" id="pickupDate">
+                    <input type="time" id="pickupTime">
+                    <button class="btn" onclick="bookRide()">Book Ride</button>
+                </div>
+            </div>
+            <div id="ridesView" class="hidden">
+                <div class="card">
+                    <h3>My Rides</h3>
+                    <div id="ridesList"></div>
+                </div>
+            </div>
+            <div id="addChildView" class="hidden">
+                <div class="card">
+                    <h3>Add Child</h3>
+                    <input type="text" id="childName" placeholder="Child Name">
+                    <input type="number" id="childAge" placeholder="Age">
+                    <select id="childGrade">
+                        <option>Pre-K</option><option>Kindergarten</option><option>1st Grade</option>
+                        <option>2nd Grade</option><option>3rd Grade</option><option>4th Grade</option>
+                        <option>5th Grade</option><option>6th Grade</option>
+                    </select>
+                    <input type="text" id="childSchool" placeholder="School Name">
+                    <button class="btn" onclick="addChild()">Save Child</button>
+                    <button class="btn btn-secondary" onclick="showChildren()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage (in-memory for demo)
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        let children = JSON.parse(localStorage.getItem('children') || '[]');
+        let trips = JSON.parse(localStorage.getItem('trips') || '[]');
+
+        function saveData() {
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('children', JSON.stringify(children));
+            localStorage.setItem('trips', JSON.stringify(trips));
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const user = users.find(u => u.email === email);
+            if (user) {
+                currentUser = user;
+                showDashboard();
+                loadDashboard();
+            } else {
+                alert('Invalid credentials. Try demo@example.com');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            if (!name || !email) { alert('Please fill required fields'); return; }
+            const user = { email, name, phone, password };
+            users.push(user);
+            currentUser = user;
+            saveData();
+            showDashboard();
+            loadDashboard();
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('registerScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+            showChildren();
+        }
+
+        function showLogin() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('registerScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.add('hidden');
+        }
+
+        function showRegister() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('registerScreen').classList.remove('hidden');
+        }
+
+        function logout() {
+            currentUser = null;
+            showLogin();
+        }
+
+        function loadDashboard() {
+            const userChildren = children.filter(c => c.parentEmail === currentUser?.email);
+            const userTrips = trips.filter(t => t.parentEmail === currentUser?.email);
+            document.getElementById('totalChildren').innerText = userChildren.length;
+            document.getElementById('totalRides').innerText = userTrips.length;
+            document.getElementById('pendingRides').innerText = userTrips.filter(t => t.status === 'Pending').length;
+        }
+
+        function showChildren() {
+            hideAllViews();
+            document.getElementById('childrenView').classList.remove('hidden');
+            const userChildren = children.filter(c => c.parentEmail === currentUser?.email);
+            const list = document.getElementById('childrenList');
+            if (userChildren.length === 0) {
+                list.innerHTML = '<p>No children added yet</p>';
+            } else {
+                list.innerHTML = userChildren.map(c => `
+                    <div class="child-item">
+                        <div><strong>${c.name}</strong><br>${c.grade} - Age ${c.age}<br>${c.school}</div>
+                        <button class="btn-danger" style="width:auto; padding:5px 10px;" onclick="deleteChild('${c.id}')">Delete</button>
+                    </div>
+                `).join('');
+            }
+            loadDashboard();
+        }
+
+        function showAddChild() {
+            hideAllViews();
+            document.getElementById('addChildView').classList.remove('hidden');
+        }
+
+        function addChild() {
+            const child = {
+                id: Date.now().toString(),
+                name: document.getElementById('childName').value,
+                age: parseInt(document.getElementById('childAge').value),
+                grade: document.getElementById('childGrade').value,
+                school: document.getElementById('childSchool').value,
+                parentEmail: currentUser.email
+            };
+            if (!child.name) { alert('Please enter child name'); return; }
+            children.push(child);
+            saveData();
+            showChildren();
+        }
+
+        function deleteChild(id) {
+            children = children.filter(c => c.id !== id);
+            saveData();
+            showChildren();
+        }
+
+        function showBookRide() {
+            hideAllViews();
+            document.getElementById('bookRideView').classList.remove('hidden');
+            const userChildren = children.filter(c => c.parentEmail === currentUser?.email);
+            const select = document.getElementById('bookChild');
+            select.innerHTML = userChildren.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            document.getElementById('pickupDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('pickupTime').value = '15:00';
+        }
+
+        function bookRide() {
+            const childId = document.getElementById('bookChild').value;
+            const child = children.find(c => c.id === childId);
+            const trip = {
+                id: Date.now().toString(),
+                childId: childId,
+                childName: child.name,
+                parentEmail: currentUser.email,
+                pickupLocation: document.getElementById('pickupLocation').value,
+                dropoffLocation: document.getElementById('dropoffLocation').value,
+                pickupDate: document.getElementById('pickupDate').value,
+                pickupTime: document.getElementById('pickupTime').value,
+                status: 'Pending',
+                fare: 8.50
+            };
+            if (!trip.pickupLocation || !trip.dropoffLocation) { alert('Please enter locations'); return; }
+            trips.push(trip);
+            saveData();
+            alert('Ride booked successfully!');
+            showRides();
+        }
+
+        function showRides() {
+            hideAllViews();
+            document.getElementById('ridesView').classList.remove('hidden');
+            const userTrips = trips.filter(t => t.parentEmail === currentUser?.email).reverse();
+            const list = document.getElementById('ridesList');
+            if (userTrips.length === 0) {
+                list.innerHTML = '<p>No rides booked yet</p>';
+            } else {
+                list.innerHTML = userTrips.map(t => `
+                    <div class="trip-item">
+                        <strong>${t.childName}</strong><br>
+                        ${t.pickupDate} ${t.pickupTime}<br>
+                        ${t.pickupLocation} → ${t.dropoffLocation}<br>
+                        <span class="status-${t.status.toLowerCase()}">${t.status}</span>
+                        ${t.status === 'Pending' ? `<button class="btn-danger" style="margin-top:10px; width:auto; padding:5px 10px;" onclick="cancelTrip('${t.id}')">Cancel Ride</button>` : ''}
+                    </div>
+                `).join('');
+            }
+            loadDashboard();
+        }
+
+        function cancelTrip(id) {
+            trips = trips.map(t => t.id === id ? { ...t, status: 'Cancelled' } : t);
+            saveData();
+            showRides();
+        }
+
+        function hideAllViews() {
+            document.getElementById('childrenView').classList.add('hidden');
+            document.getElementById('bookRideView').classList.add('hidden');
+            document.getElementById('ridesView').classList.add('hidden');
+            document.getElementById('addChildView').classList.add('hidden');
+        }
+
+        // Initialize demo data if empty
+        if (users.length === 0) {
+            users.push({ email: 'demo@example.com', name: 'Demo User', phone: '', password: '' });
+            saveData();
+        }
+    </script>
+</body>
+</html>

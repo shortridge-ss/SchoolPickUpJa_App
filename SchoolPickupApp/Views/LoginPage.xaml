@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.LoginPage"
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+            
+            <Frame HeightRequest="100" WidthRequest="100" BackgroundColor="#006341" 
+                   CornerRadius="50" HorizontalOptions="Center" Padding="0">
+                <Label Text="SP" FontSize="36" FontAttributes="Bold" TextColor="White" 
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Frame>
+            
+            <Label Text="School Pickup" FontSize="28" FontAttributes="Bold" 
+                   TextColor="#006341" HorizontalOptions="Center"/>
+            <Label Text="Safe rides for your children" FontSize="14" TextColor="Gray" 
+                   HorizontalOptions="Center" Margin="0,-10,0,20"/>
+            
+            <Entry x:Name="EmailEntry" Placeholder="Email Address" Keyboard="Email" 
+                   FontSize="16" HeightRequest="50" BackgroundColor="#F0F0F0"/>
+            
+            <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" 
+                   FontSize="16" HeightRequest="50" BackgroundColor="#F0F0F0"/>
+            
+            <Button x:Name="LoginButton" Text="Login" BackgroundColor="#006341" 
+                    TextColor="White" FontSize="18" FontAttributes="Bold" 
+                    CornerRadius="10" HeightRequest="50"/>
+            
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="Don't have an account?" TextColor="Gray"/>
+                <Label x:Name="RegisterLink" Text="Register" TextColor="#006341" 
+                       FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+            
+            <Label Text="Demo: demo@example.com" FontSize="11" TextColor="Gray" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

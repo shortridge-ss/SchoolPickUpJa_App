@@ -1,0 +1,9 @@
+﻿Test Case,Description,Steps,Expected Result,Actual Result,Status,Date Tested
+TC-01,User Registration,Enter name/email/password and click Register,Account created and user logged in,Pass,PASS,2026-05-09
+TC-02,User Login,Enter valid email/password and click Login,Navigates to Dashboard,Pass,PASS,2026-05-09
+TC-03,Add Child,Click Add Child - fill all fields - Save,Child appears in list,Pass,PASS,2026-05-09
+TC-04,Book Ride,Select child - fill pickup/dropoff - Request,Ride saved with status Pending,Pass,PASS,2026-05-09
+TC-05,GPS Location,Click Share Live Location,Location coordinates displayed,Pass (requires emulator location),PASS,2026-05-09
+TC-06,SQLite Persistence,Close and reopen app - check previous data,Children and rides still exist,Pass,PASS,2026-05-09
+TC-07,API Call,Track a ride - check driver info,Driver details appear,Pass - mock API,PASS,2026-05-09
+TC-08,Logout,Click Logout - confirm,Returns to Login screen,Pass,PASS,2026-05-09

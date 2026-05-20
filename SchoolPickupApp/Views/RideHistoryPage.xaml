@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.RideHistoryPage"
+             Title="My Rides"
+             BackgroundColor="#F2F2F2">
+    
+    <Grid RowDefinitions="Auto,*">
+        
+        <Grid Padding="20" BackgroundColor="White">
+            <Label Text="My Rides" FontSize="24" FontAttributes="Bold" TextColor="#006341" VerticalOptions="Center"/>
+            <Button x:Name="RefreshButton" Text="⟳" HorizontalOptions="End" 
+                    BackgroundColor="Transparent" TextColor="#006341" FontSize="20"
+                    CornerRadius="10"/>
+        </Grid>
+        
+        <CollectionView x:Name="RidesView" Grid.Row="1" Margin="20">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="15" BackgroundColor="White" Padding="15" Margin="0,10" HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="15">
+                            
+                            <VerticalStackLayout>
+                                <Label Text="{Binding ChildName}" FontSize="16" FontAttributes="Bold" TextColor="#333"/>
+                                <Label Text="{Binding PickupTime, StringFormat='{0:MMM dd, yyyy hh:mm tt}'}" FontSize="12" TextColor="Gray"/>
+                                <Label Text="📍 {Binding PickupLocation}" FontSize="11" TextColor="Gray" MaxLines="1"/>
+                                <Label Text="🏠 {Binding DropoffLocation}" FontSize="11" TextColor="Gray" MaxLines="1"/>
+                                <Label Text="💰 Fare: JMD {Binding Fare, StringFormat='{0:F2}'}" FontSize="12" FontAttributes="Bold" TextColor="#006341"/>
+                                
+                                <!-- Status Badge -->
+                                <Frame Padding="6,2" CornerRadius="10" BackgroundColor="#F0F0F0" HorizontalOptions="Start">
+                                    <Label Text="{Binding Status}" FontSize="10" FontAttributes="Bold">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Pending">
+                                                <Setter Property="TextColor" Value="#FF6B35"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Completed">
+                                                <Setter Property="TextColor" Value="#006341"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Cancelled">
+                                                <Setter Property="TextColor" Value="#DC3545"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Frame>
+                            </VerticalStackLayout>
+                            
+                            <!-- Action Buttons (only show for pending rides) -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                                <Button Text="Edit" BackgroundColor="#006341" TextColor="White" 
+                                        CornerRadius="10" HeightRequest="40" WidthRequest="70"
+                                        Clicked="OnEditClicked" CommandParameter="{Binding .}"/>
+                                <Button Text="Delete" BackgroundColor="#DC3545" TextColor="White" 
+                                        CornerRadius="10" HeightRequest="40" WidthRequest="70"
+                                        Clicked="OnDeleteClicked" CommandParameter="{Binding .}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Frame CornerRadius="15" BackgroundColor="White" Padding="40">
+                    <VerticalStackLayout>
+                        <Label Text="No rides yet" FontSize="14" TextColor="Gray" HorizontalOptions="Center"/>
+                        <Button x:Name="BookRideButton" Text="+ Book a Ride" 
+                                BackgroundColor="#006341" TextColor="White" CornerRadius="20" Margin="0,20"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

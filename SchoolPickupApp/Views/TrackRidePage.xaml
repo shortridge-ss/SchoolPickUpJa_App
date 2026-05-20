@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SchoolPickupApp.Views.TrackRidePage"
+             Title="Track Ride"
+             BackgroundColor="#F2F2F2">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="Track Your Ride" FontSize="28" FontAttributes="Bold" TextColor="#006341" HorizontalOptions="Center"/>
+            
+            <!-- Active Ride Status -->
+            <Frame BackgroundColor="#006341" CornerRadius="15" Padding="20">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="Active Ride" FontSize="18" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    <Label x:Name="ActiveStatusLabel" Text="No active ride" FontSize="14" TextColor="White" Opacity="0.9" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <!-- Trip Details Card -->
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Trip Details" FontSize="16" FontAttributes="Bold" TextColor="#333"/>
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Label Text="Child:" FontSize="14" TextColor="Gray"/>
+                        <Label x:Name="ChildNameLabel" Text="-" FontSize="14" FontAttributes="Bold" Grid.Column="1"/>
+                    </Grid>
+                    
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Label Text="Pickup Time:" FontSize="14" TextColor="Gray"/>
+                        <Label x:Name="PickupTimeLabel" Text="-" FontSize="14" Grid.Column="1"/>
+                    </Grid>
+                    
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Label Text="From:" FontSize="14" TextColor="Gray"/>
+                        <Label x:Name="PickupLocationLabel" Text="-" FontSize="14" Grid.Column="1"/>
+                    </Grid>
+                    
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Label Text="To:" FontSize="14" TextColor="Gray"/>
+                        <Label x:Name="DropoffLocationLabel" Text="-" FontSize="14" Grid.Column="1"/>
+                    </Grid>
+                    
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Label Text="Status:" FontSize="14" TextColor="Gray"/>
+                        <Label x:Name="StatusLabel" Text="-" FontSize="14" FontAttributes="Bold" Grid.Column="1"/>
+                    </Grid>
+                    
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Label Text="Fare:" FontSize="14" TextColor="Gray"/>
+                        <Label x:Name="FareLabel" Text="-" FontSize="16" FontAttributes="Bold" TextColor="#006341" Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <!-- No Ride Message -->
+            <Frame x:Name="NoRideFrame" BackgroundColor="#F0F0F0" CornerRadius="15" Padding="30" IsVisible="True">
+                <VerticalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <Label Text="No Active Ride" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="You don't have any active rides at the moment." FontSize="14" TextColor="Gray" HorizontalOptions="Center"/>
+                    <Button x:Name="BookRideButton" Text="Book a Ride" BackgroundColor="#006341" 
+                            TextColor="White" CornerRadius="10" HeightRequest="45"/>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <!-- Live Location Button -->
+            <Button x:Name="LiveLocationButton" Text="View Live Location" 
+                    BackgroundColor="#006341" TextColor="White" CornerRadius="10" 
+                    HeightRequest="50" IsVisible="False"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
